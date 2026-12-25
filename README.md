@@ -18,7 +18,7 @@ scrape_configs:
     metrics_path: '/actuator/prometheus'  # This is the endpoint where the data for prometheus metrics is present
     scrape_interval: 1s
     static_configs:
-      targets: [ '192.168.70.95:7025' ]  # 192.168.70.95 is the IP address of your system, and 7025 is the port for the API built in your Java application
+      targets: [ '<local-address-removed>:7025' ]  # <local-address-removed> is the IP address of your system, and 7025 is the port for the API built in your Java application
 ```
 
 ## Upload prometheus.yml File on Docker
@@ -31,13 +31,13 @@ scrape_configs:
    ```
    b) Run the Prometheus container with the specified configuration:
    ```
-   docker run -p 9090:9090 -v /Users/shivangisrivastava/Documents/MyProjects/ServiceForCommunication/serviceB/src/main/resources/prometheus.yml prom/prometheus
+   docker run -p 9090:9090 -v <local-path-removed> prom/prometheus
    ```
    `9090` is the port at which Prometheus runs.
    The path mentioned is the path to the prometheus.yml file in your Java project.
 
    c) Access the Prometheus dashboard:
-   Open http://192.168.70.95:9090 to view the Prometheus dashboard and monitor the API's status and performance.
+   Open http://<local-address-removed>:9090 to view the Prometheus dashboard and monitor the API's status and performance.
 
 ## Troubleshooting
 
