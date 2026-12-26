@@ -1,52 +1,22 @@
-# PROMETHEUS-DEMO
+# Microservices Communication
 
-## Build RESTFUL Web Service
+Demo of inter-service communication between Spring Boot microservices using Feign Client.
 
-1. Create an endpoint for your service.
+## Tech stack
+- Java, Spring Boot, Spring Cloud OpenFeign
+- Maven (multi-module)
 
-## Add prometheus.yml File
+## Structure
+- `serviceA/` — calling service (Feign client)
+- `serviceB/` — called service (REST endpoints)
 
-2. Add a `prometheus.yml` file to your project. You can check the configurations from the prometheus file in the project.
+## How it works
+Service A declares a Feign client interface for Service B's REST API; Spring generates the HTTP client at runtime, so calls look like local method invocations.
 
-## Define the `scrape_configs` Property
+## Run
+Start Service B first, then Service A:
 
-3. Configure the `scrape_configs` property in the `prometheus.yml` file as follows:
-
-```yaml
-scrape_configs:
-  - job_name: 'test_path'           # This is your application name
-    metrics_path: '/actuator/prometheus'  # This is the endpoint where the data for prometheus metrics is present
-    scrape_interval: 1s
-    static_configs:
-      targets: [ '<local-address-removed>:7025' ]  # <local-address-removed> is the IP address of your system, and 7025 is the port for the API built in your Java application
+```bash
+cd serviceB && mvn spring-boot:run
+cd serviceA && mvn spring-boot:run
 ```
-
-## Upload prometheus.yml File on Docker
-
-4. Follow these steps to upload the `prometheus.yml` file on Docker:
-
-   a) Pull the Prometheus image from Docker:
-   ```
-   docker pull prom/prometheus
-   ```
-   b) Run the Prometheus container with the specified configuration:
-   ```
-   docker run -p 9090:9090 -v <local-path-removed> prom/prometheus
-   ```
-   `9090` is the port at which Prometheus runs.
-   The path mentioned is the path to the prometheus.yml file in your Java project.
-
-   c) Access the Prometheus dashboard:
-   Open http://<local-address-removed>:9090 to view the Prometheus dashboard and monitor the API's status and performance.
-
-## Troubleshooting
-
-5. If step 4b does not work and Docker does not reflect the prometheus.yml file from your Java project:
-
-   - Open Docker Desktop.
-   - Go to the Prometheus container.
-   - Navigate to the Files section.
-   - Search for the prometheus.yml file.
-   - Copy the changes from your local prometheus.yml file to the one in Docker.
-   - Restart the Prometheus container.
-   - Follow step 4c to access the Prometheus dashboard.
